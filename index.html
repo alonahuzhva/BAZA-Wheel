@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>BAZA – Koło Fortuny</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --accent: #f97316;
+      --accent-strong: #fbbf24;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border: rgba(30, 64, 175, 0.8);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 0% 0%, #111827 0, transparent 50%),
+        radial-gradient(circle at 100% 100%, #020617 0, transparent 55%),
+        #020617;
+      min-height: 100vh;
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      background:
+        radial-gradient(circle at top left, rgba(249, 115, 22, 0.14), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.18), transparent 55%),
+        #020617;
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0 32px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.14), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Мягкий снег */
+    .snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        radial-gradient(4px 4px at 10% 20%, rgba(255,255,255,0.9) 60%, transparent 61%),
+        radial-gradient(3px 3px at 70% 40%, rgba(255,255,255,0.8) 60%, transparent 61%),
+        radial-gradient(4px 4px at 30% 80%, rgba(255,255,255,0.7) 60%, transparent 61%),
+        radial-gradient(3px 3px at 50% 10%, rgba(255,255,255,0.6) 60%, transparent 61%),
+        radial-gradient(4px 4px at 90% 70%, rgba(255,255,255,0.8) 60%, transparent 61%);
+      background-size: 220px 220px, 260px 260px, 240px 240px, 210px 210px, 230px 230px;
+      animation: snowFall 20s linear infinite;
+      opacity: 0.55;
+    }
+
+    @keyframes snowFall {
+      from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      to   { background-position: 0 900px, 0 700px, 0 800px, 0 750px, 0 820px; }
+    }
+
+    header {
+      position: relative;
+      z-index: 3;
+      margin: 0 -32px 24px;
+      padding: 16px 32px;
+      background: #020817;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      height: 80px;
+      width: auto;
+      display: block;
+    }
+
+    .header-tag {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 12px; }
+      .container { border-radius: 24px; padding: 0 18px 20px; }
+      header { margin: 0 -18px 18px; padding: 12px 18px; }
+      main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .title {
+      font-size: clamp(24px, 3.2vw, 30px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+
+    .title span {
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    .subtitle p { margin-bottom: 6px; }
+
+    .subtitle ul {
+      margin: 6px 0 8px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .subtitle li { margin-bottom: 2px; }
+
+    .subtitle strong {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 13px 22px;
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at 0% 0%, #fed7aa 0, #f97316 40%, #c2410c 100%);
+      color: #111827;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 18px 40px rgba(249, 115, 22, 0.45),
+        0 0 22px rgba(249, 115, 22, 0.45);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 22px 60px rgba(249, 115, 22, 0.6),
+        0 0 28px rgba(249, 115, 22, 0.7);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.9),
+        0 0 18px rgba(249, 115, 22, 0.55);
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    /* Большее колесо */
+    canvas#wheel {
+      width: min(620px, 90vw);
+      height: min(620px, 90vw);
+      max-width: 620px;
+      max-height: 620px;
+      background: radial-gradient(circle at 30% 0%, #020617, #000 70%);
+      border-radius: 999px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .result {
+      font-size: 18px;
+      margin-top: 4px;
+      opacity: 0;
+      transition: 0.18s ease-out;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.85);
+    }
+
+    .result.visible {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    /* Оверлей выигрыша */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease-out;
+      z-index: 50;
+    }
+
+    .win-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .win-card {
+      background: radial-gradient(circle at 0% 0%, rgba(250, 204, 21, 0.12), transparent 60%),
+                  #020617;
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 24px 32px;
+      min-width: min(380px, 90vw);
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+      transform: scale(0.8);
+      opacity: 0;
+      animation: winPop 0.35s ease-out forwards;
+    }
+
+    @keyframes winPop {
+      0% { opacity: 0; transform: scale(0.8); }
+      60% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .win-title {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 10px;
+    }
+
+    .win-label {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .win-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .win-close {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      color: #111827;
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.6);
+    }
+
+    .win-close:hover {
+      filter: brightness(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <img src="baza-header.png" alt="BAZA" class="header-logo" />
+      <div class="header-tag">KOŁO FORTUNY</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+
+      <div class="title">
+        Zakręć <span>Świątecznym Kołem Fortuny</span><br />
+        i odbierz prezent
+      </div>
+
+      <div class="subtitle">
+        <p>🎄 Święta to idealny moment na prezenty — u nas możesz zdobyć ich tyle, ile chcesz.</p>
+        <p>Za każde zamówienie otrzymujesz spin Kołem Fortuny. Kręcisz — wygrywasz. Prosto, świątecznie, bez limitu.</p>
+
+        <p><strong>Co kwalifikuje do spinu?</strong></p>
+        <ul>
+          <li>🎅 Doładuj konto za minimum 100 zł</li>
+          <li>🎅 Zamów z kuchni lub baru za minimum 50 zł</li>
+          <li>🎅 Wybierz dowolną shishę</li>
+        </ul>
+
+        <p>👉 Za każdy taki zakup — 1 spin<br />
+           👉 Ilość spinów nieograniczona<br />
+           👉 Promocja trwa przez cały świąteczny miesiąc</p>
+
+        <p>Zapytaj obsługę i odbierz swoją szansę na nagrodę.</p>
+      </div>
+
+      <button id="spin" class="btn">
+        Kręć i odbierz prezent 🎁
+      </button>
+
+      <div class="subtitle" style="margin-top: 24px;">
+        <p><strong>🎁 Pula nagród:</strong></p>
+        <p>
+          +1000 PLN na konto · +200 PLN na konto · +30 PLN na konto · +20 PLN na konto ·
+          -50% na zamówienie z baru lub kuchni
+        </p>
+        <p>
+          Kebab gratis · Shisha gratis · Red Bull gratis · Cola gratis
+        </p>
+      </div>
+
+    </section>
+
+    <section class="right">
+      <!-- увеличенный canvas -->
+      <canvas id="wheel" width="700" height="700"></canvas>
+      <div class="result" id="resultBox">---</div>
+    </section>
+  </main>
+
+  <div class="snow"></div>
+</div>
+
+<!-- центр анимации выигрыша -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-card">
+    <div class="win-title">Wygrana</div>
+    <div class="win-label" id="winLabel">+20 PLN na konto</div>
+    <div class="win-note">Pokaż ten ekran obsłudze, aby odebrać nagrodę.</div>
+    <button class="win-close" id="winClose">OK</button>
+  </div>
+</div>
+
+<audio id="spinSound" src="spin.mp3" preload="auto"></audio>
+<audio id="winSound" src="win.mp3" preload="auto"></audio>
+
+<script>
+  const prizes = [
+    { label: "Spróbuj ponownie", weight: 300 },
+    { label: "Cola gratis",      weight: 180 },
+    { label: "Red Bull gratis",  weight: 100 },
+    { label: "Kebab gratis",     weight: 100 },
+    { label: "Shisha gratis",    weight: 20  },
+    { label: "+20 PLN na konto", weight: 100 },
+    { label: "+30 PLN na konto", weight: 80  },
+    { label: "-50% na zamówienie z baru lub kuchni", weight: 80 },
+    { label: "+200 PLN na konto", weight: 40 },
+    { label: "+1000 PLN na konto", weight: 0 }
+  ];
+
+  const wheel = document.getElementById("wheel");
+  const ctx = wheel.getContext("2d");
+  const spinBtn = document.getElementById("spin");
+  const resultBox = document.getElementById("resultBox");
+  const spinSound = document.getElementById("spinSound");
+  const winSound = document.getElementById("winSound");
+
+  const winOverlay = document.getElementById("winOverlay");
+  const winLabelEl = document.getElementById("winLabel");
+  const winCloseBtn = document.getElementById("winClose");
+
+  const centerLogo = new Image();
+  let centerLogoLoaded = false;
+  centerLogo.src = "baza-header.png";
+  centerLogo.onload = () => {
+    centerLogoLoaded = true;
+    drawWheel(angle);
+  };
+
+  let angle = 0;
+
+  function weightedRandom(prizes) {
+    const total = prizes.reduce((sum, p) => sum + p.weight, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < prizes.length; i++) {
+      if (r < prizes[i].weight) return i;
+      r -= prizes[i].weight;
+    }
+    return prizes.length - 1;
+  }
+
+  const labelLinesMap = {
+    "Spróbuj ponownie": ["Spróbuj", "ponownie"],
+    "Cola gratis": ["Cola", "gratis"],
+    "Red Bull gratis": ["Red Bull", "gratis"],
+    "Kebab gratis": ["Kebab", "gratis"],
+    "Shisha gratis": ["Shisha", "gratis"],
+    "+20 PLN na konto": ["+20 PLN", "na konto"],
+    "+30 PLN na konto": ["+30 PLN", "na konto"],
+    "+200 PLN na konto": ["+200 PLN", "na konto"],
+    "+1000 PLN na konto": ["+1000 PLN", "na konto"],
+    "-50% na zamówienie z baru lub kuchni": [
+      "-50% na",
+      "zamówienie",
+      "z baru lub kuchni"
+    ]
+  };
+
+  function splitLines(text) {
+    if (labelLinesMap[text]) return labelLinesMap[text];
+    const words = text.split(" ");
+    if (words.length <= 2) return [text];
+    const mid = Math.floor(words.length / 2);
+    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+  }
+
+  function drawStrokeText(str, x, y) {
+    if (!str) return;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(0,0,0,0.95)";
+    ctx.strokeText(str, x, y);
+    ctx.fillStyle = "#fde68a";
+    ctx.shadowColor = "rgba(250, 204, 21, 0.8)";
+    ctx.shadowBlur = 12;
+    ctx.fillText(str, x, y);
+    ctx.shadowBlur = 0;
+  }
+
+  function drawWheel(a) {
+    const radius = wheel.width / 2;
+    const slice = (2 * Math.PI) / prizes.length;
+
+    ctx.clearRect(0, 0, wheel.width, wheel.height);
+
+    ctx.save();
+    ctx.translate(radius, radius);
+    ctx.rotate(a);
+
+    for (let i = 0; i < prizes.length; i++) {
+      const prize = prizes[i];
+      const start = i * slice;
+      const end = start + slice;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, start, end);
+      ctx.closePath();
+
+      const grad = ctx.createRadialGradient(0, 0, radius * 0.1, 0, 0, radius);
+      if (i % 2 === 0) {
+        grad.addColorStop(0, "#020617");
+        grad.addColorStop(1, "#020617");
+      } else {
+        grad.addColorStop(0, "#020617");
+        grad.addColorStop(0.5, "#020617");
+        grad.addColorStop(1, "#02091f");
+      }
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.98, start, end);
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.save();
+      const mid = start + slice / 2;
+      ctx.rotate(mid);
+      ctx.translate(radius * 0.7, 0);
+      ctx.rotate(Math.PI / 2);
+
+      const lines = splitLines(prize.label);
+      const lineHeight = 18;                 // крупнее текст
+      const totalHeight = (lines.length - 1) * lineHeight;
+      const startY = -totalHeight / 2;
+
+      ctx.font = "700 16px Montserrat";      // увеличен размер шрифта
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      lines.forEach((line, index) => {
+        const y = startY + index * lineHeight;
+        drawStrokeText(line, 0, y);
+      });
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(radius, radius);
+
+    const centerRadius = 104;                // больше круг
+    ctx.beginPath();
+    ctx.arc(0, 0, centerRadius, 0, 2 * Math.PI);
+    ctx.fillStyle = "#020617";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#f97316";
+    ctx.shadowColor = "rgba(249,115,22,0.9)";
+    ctx.shadowBlur = 18;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    if (centerLogoLoaded) {
+      // Рисуем логотип без искажения, с сохранением пропорций
+      const maxSize = centerRadius * 1.5;
+      const imgW = centerLogo.width;
+      const imgH = centerLogo.height;
+      const aspect = imgW / imgH;
+      let drawW, drawH;
+
+      if (aspect >= 1) {          // широкое изображение
+        drawW = maxSize;
+        drawH = maxSize / aspect;
+      } else {                    // более высокое
+        drawH = maxSize;
+        drawW = maxSize * aspect;
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, centerRadius - 6, 0, 2 * Math.PI);
+      ctx.clip();
+      ctx.drawImage(centerLogo, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(radius, radius);
+    ctx.beginPath();
+    const tipY = -radius + 24;
+    const baseY = -radius - 22;
+    ctx.moveTo(0, tipY);
+    ctx.lineTo(-24, baseY);
+    ctx.lineTo(24, baseY);
+    ctx.closePath();
+    ctx.fillStyle = "#f97316";
+    ctx.shadowColor = "rgba(251,191,36,0.95)";
+    ctx.shadowBlur = 30;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  drawWheel(angle);
+
+  spinBtn.onclick = () => {
+    resultBox.classList.remove("visible");
+    winOverlay.classList.remove("visible");
+
+    try {
+      spinSound.currentTime = 0;
+      spinSound.play();
+    } catch (e) {}
+
+    const index = weightedRandom(prizes);
+    const sliceAngle = (2 * Math.PI) / prizes.length;
+
+    const centerAngle = index * sliceAngle + sliceAngle / 2;
+    const target = -centerAngle - Math.PI / 2;
+
+    const spins = 6 * Math.PI;
+    const startAngle = angle;
+    const finalAngle = target + spins;
+    const duration = 3800;
+    const start = performance.now();
+
+    function animate(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      angle = startAngle + (finalAngle - startAngle) * eased;
+      drawWheel(angle);
+
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        try {
+          winSound.currentTime = 0;
+          winSound.play();
+        } catch (e) {}
+
+        const label = prizes[index].label;
+        resultBox.textContent = label;
+        resultBox.classList.add("visible");
+
+        winLabelEl.textContent = label;
+        winOverlay.classList.add("visible");
+      }
+    }
+
+    requestAnimationFrame(animate);
+  };
+
+  // закрытие оверлея
+  winCloseBtn.onclick = () => {
+    winOverlay.classList.remove("visible");
+  };
+  winOverlay.addEventListener("click", (e) => {
+    if (e.target === winOverlay) {
+      winOverlay.classList.remove("visible");
+    }
+  });
+</script>
+
+</body>
+</html>
